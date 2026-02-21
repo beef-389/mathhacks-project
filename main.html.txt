@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Job Chance Calculator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .container {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            width: 400px;
+            margin: auto;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+        }
+
+        input, select {
+            width: 90%;
+            padding: 8px;
+            margin: 8px 0;
+        }
+
+        button {
+            padding: 10px 20px;
+            background: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        .result {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>High School Job Chance Calculator</h2>
+
+    <select id="country">
+        <option value="">Select Country</option>
+        <option value="3">USA</option>
+        <option value="2">Canada</option>
+        <option value="1">China</option>
+    </select>
+
+    <input type="number" id="age" placeholder="Your age (13-18)">
+    <input type="number" step="0.1" id="gpa" placeholder="GPA (0-4)">
+    <input type="number" id="grade" placeholder="Grade (9-12)">
+    <input type="number" id="years" placeholder="Work experience (0-5 years)">
+
+    <button onclick="calculate()">Calculate</button>
+
+    <div class="result" id="result"></div>
+</div>
+<!--lets you define the variables and their values, uses similar code to python, eg. int, float -->
+<script>
+function calculate() {
+    let country = parseInt(document.getElementById("country").value);
+    let age = parseInt(document.getElementById("age").value);
+    let gpa = parseFloat(document.getElementById("gpa").value);
+    let grade = parseInt(document.getElementById("grade").value);
+    let years = parseInt(document.getElementById("years").value);
+    
+<!--makes restricitons to values -->
+    if (!country || age < 13 || age > 18 || gpa < 0 || gpa > 4 || 
+        grade < 9 || grade > 12 || years < 0 || years > 5) {
+        document.getElementById("result").innerHTML = "Invalid input. Please check your values.";
+        return;
+    }
+
+    let calc = (country * 3 + age / 2 + gpa * 5 + grade / 2 + years);
+    let total = calc * 2;
+
+    if (total > 100) total = 100;
+
+    document.getElementById("result").innerHTML = 
+        "Your estimated chance of getting a job is " + total.toFixed(1) + "%";
+}
+</script>
+
+</body>
+</html>
